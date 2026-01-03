@@ -1,0 +1,26 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int          @id @default(autoincrement())
+  firstname String?
+  email     String       @unique
+  password  String // Hashed password
+  createdAt DateTime     @default(now())
+  uploads   FileUpload[] // Relation to FileUpload
+}
+
+model FileUpload {
+  id         Int      @id @default(autoincrement())
+  filename   String // Original filename
+  filepath   String // Path to the stored file
+  uploadedAt DateTime @default(now())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+}
